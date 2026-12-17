@@ -1,0 +1,232 @@
+/* =========================================================
+   tokens.css — bảng màu Chibi Pastel Tết + font tròn đáng yêu
+   ========================================================= */
+
+:root {
+  /* Nền trời mặc định: Dâu Đỏ Kawaii */
+  --sky-top: #54163b;
+  --sky-mid: #330d29;
+  --night-0: #150516;
+  --night-1: #230820;
+  --night-2: #2e0c2a;
+  --night-3: #43123c;
+
+  /* Nền thiệp */
+  --card-bg-1: #7a1c42;
+  --card-bg-2: #541230;
+  --card-bg-3: #360b21;
+  --card-bg-4: #240717;
+  --card-glow-top: rgba(255, 208, 224, 0.22);
+
+  /* Hoa góc thiệp */
+  --blossom-petal: #ffc2d6;
+  --blossom-center: #ffe082;
+  --blossom-branch: #8f483b;
+
+  /* Đỏ dâu & Vàng bơ */
+  --wine-900: #240717;
+  --wine-800: #360b21;
+  --wine-700: #541230;
+  --wine-600: #7a1c42;
+  --red-500: #ff4d6d;
+  --red-400: #ff6b85;
+  --red-300: #ff8fab;
+
+  --gold-100: #fff9e2;
+  --gold-200: #ffecb3;
+  --gold-300: #ffe082;
+  --gold-400: #ffca57;
+  --gold-500: #e09f3e;
+
+  --pink-200: #ffe0eb;
+  --pink-300: #ffc2d6;
+  --pink-400: #ff8fab;
+
+  --cream: #fff9f2;
+  --cream-70: rgba(255, 249, 242, 0.84);
+  --cream-50: rgba(255, 249, 242, 0.62);
+  --cream-30: rgba(255, 249, 242, 0.38);
+  --ring: rgba(255, 224, 150, 0.36);
+  --glass: rgba(42, 12, 32, 0.62);
+
+  --font-display: "Nunito", "Quicksand", system-ui, sans-serif;
+  --font-body: "Quicksand", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-script: "Mali", "Quicksand", cursive;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --radius-lg: 36px;
+  --shadow-card: 0 34px 80px -26px rgba(0, 0, 0, 0.82), 0 0 110px -24px rgba(255, 92, 138, 0.48);
+  --z-stage: 0;
+  --z-content: 2;
+  --z-toolbar: 30;
+  --z-toast: 120;
+}
+
+/* ---------- Chủ đề Chibi ---------- */
+:root[data-theme="apricot"] {
+  --sky-top: #522914;
+  --sky-mid: #33180c;
+  --night-0: #170905;
+  --night-1: #241008;
+  --card-bg-1: #6b3015;
+  --card-bg-2: #49200e;
+  --card-bg-3: #2d1309;
+  --card-bg-4: #1c0b06;
+  --card-glow-top: rgba(255, 226, 132, 0.24);
+  --blossom-petal: #ffe07d;
+  --blossom-center: #e6782e;
+  --blossom-branch: #824a26;
+  --shadow-card: 0 34px 80px -26px rgba(0, 0, 0, 0.82), 0 0 110px -24px rgba(255, 198, 72, 0.45);
+}
+
+:root[data-theme="peach"] {
+  --sky-top: #5e1d49;
+  --sky-mid: #3b102f;
+  --night-0: #1a0616;
+  --night-1: #280a22;
+  --card-bg-1: #752557;
+  --card-bg-2: #52183d;
+  --card-bg-3: #330d27;
+  --card-bg-4: #200719;
+  --card-glow-top: rgba(255, 198, 224, 0.25);
+  --blossom-petal: #ffb8d2;
+  --blossom-center: #ffe082;
+  --blossom-branch: #854648;
+  --shadow-card: 0 34px 80px -26px rgba(0, 0, 0, 0.82), 0 0 110px -24px rgba(255, 138, 184, 0.5);
+}
+
+:root[data-theme="jade"] {
+  --sky-top: #144d42;
+  --sky-mid: #0d332c;
+  --night-0: #061715;
+  --night-1: #09231f;
+  --card-bg-1: #185c4f;
+  --card-bg-2: #104037;
+  --card-bg-3: #0a2924;
+  --card-bg-4: #061a17;
+  --card-glow-top: rgba(168, 246, 220, 0.2);
+  --blossom-petal: #fff4d6;
+  --blossom-center: #ffca57;
+  --blossom-branch: #8d6844;
+  --shadow-card: 0 34px 80px -26px rgba(0, 0, 0, 0.82), 0 0 110px -24px rgba(72, 202, 168, 0.44);
+}
+
+:root[data-theme="moonlit"] {
+  --sky-top: #2f2468;
+  --sky-mid: #1d1645;
+  --night-0: #0d0924;
+  --night-1: #140e34;
+  --card-bg-1: #372a78;
+  --card-bg-2: #251c54;
+  --card-bg-3: #181138;
+  --card-bg-4: #0f0a26;
+  --card-glow-top: rgba(212, 194, 255, 0.22);
+  --blossom-petal: #ffeaa8;
+  --blossom-center: #ff9ebb;
+  --blossom-branch: #7f6b85;
+  --shadow-card: 0 34px 80px -26px rgba(0, 0, 0, 0.82), 0 0 110px -24px rgba(162, 136, 255, 0.46);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100dvh;
+  background:
+    radial-gradient(120% 85% at 50% -10%, var(--sky-top) 0%, var(--sky-mid) 38%, var(--night-1) 66%, var(--night-0) 100%);
+  color: var(--cream);
+  font-family: var(--font-body);
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+  overflow-wrap: break-word;
+}
+
+::selection {
+  background: rgba(255, 224, 130, 0.85);
+  color: #3b0d20;
+}
+
+:focus-visible {
+  outline: 2.5px solid var(--gold-300);
+  outline-offset: 3px;
+}
+
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 999;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: var(--gold-300);
+  color: #3b0d20;
+  font-weight: 700;
+  text-decoration: none;
+  transform: translateY(-160%);
+  transition: transform 0.2s var(--ease-out);
+}
+
+.skip:focus-visible {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

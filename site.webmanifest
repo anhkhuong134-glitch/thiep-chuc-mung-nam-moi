@@ -1,0 +1,21 @@
+{
+  "name": "Thiệp Xuân 2027 — Chúc Mừng Năm Mới",
+  "short_name": "Thiệp Xuân",
+  "description": "Một tấm thiệp xuân tương tác: pháo hoa, hoa mai, lì xì, đếm ngược giao thừa và lời chúc gửi riêng cho bạn.",
+  "lang": "vi",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#120410",
+  "theme_color": "#12040f",
+  "icons": [
+    {
+      "src": "assets/icons/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

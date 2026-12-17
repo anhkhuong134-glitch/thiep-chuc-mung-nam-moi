@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Thiệp Xuân 2027 · Chúc Mừng Năm Mới</title>
+  <meta name="description" content="Tấm thiệp xuân chibi siêu dễ thương: linh vật 2027 tương tác, pháo hoa, hoa mai, lì xì, gieo quẻ, đèn trời và mã QR gửi riêng cho bạn." />
+  <meta name="theme-color" content="#230820" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-title" content="Thiệp Xuân" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:title" content="Thiệp Xuân Chibi 2027 — Chúc Mừng Năm Mới" />
+  <meta property="og:description" content="Mở phong bao đỏ cute, nhận linh vật chibi, pháo hoa và lời chúc may mắn." />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="site.webmanifest" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:ital,wght@0,600;0,700;1,500&family=Nunito:wght@700;800;900&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/tokens.css" />
+  <link rel="stylesheet" href="assets/css/app.css" />
+  <link rel="stylesheet" href="assets/css/card.css" />
+</head>
+<body>
+  <a class="skip" href="#card">Tới tấm thiệp</a>
+
+  <div class="backdrop" aria-hidden="true">
+    <canvas id="stage"></canvas>
+    <div class="moon">
+      <div class="moon__face">
+        <span class="moon__eye moon__eye--l"></span>
+        <span class="moon__eye moon__eye--r"></span>
+        <span class="moon__cheek moon__cheek--l"></span>
+        <span class="moon__cheek moon__cheek--r"></span>
+        <span class="moon__mouth"></span>
+      </div>
+    </div>
+    <svg class="hills" viewBox="0 0 1440 460" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="hills-far" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#41143d" />
+          <stop offset="1" stop-color="#240a28" />
+        </linearGradient>
+        <linearGradient id="hills-near" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#290b2a" />
+          <stop offset="1" stop-color="#140417" />
+        </linearGradient>
+      </defs>
+      <path fill="url(#hills-far)" d="M0 300 Q180 215 360 275 T720 250 T1080 265 T1440 275 L1440 460 L0 460 Z" />
+      <path fill="url(#hills-near)" d="M0 355 Q240 295 480 345 T960 330 T1440 350 L1440 460 L0 460 Z" />
+    </svg>
+  </div>
+  <div class="vignette" aria-hidden="true"></div>
+
+  <svg class="sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs>
+      <g id="blossom-flower">
+        <circle cx="0" cy="-8" r="7.2" />
+        <circle cx="7.6" cy="-2.5" r="7.2" />
+        <circle cx="4.7" cy="6.5" r="7.2" />
+        <circle cx="-4.7" cy="6.5" r="7.2" />
+        <circle cx="-7.6" cy="-2.5" r="7.2" />
+        <circle cx="0" cy="0" r="3.4" fill="var(--blossom-center, #ffe082)" />
+      </g>
+      <g id="blossom-sprig">
+        <path d="M4 156C30 132 36 104 58 86c20-16 44-20 62-38" fill="none" stroke="var(--blossom-branch, #8f483b)" stroke-width="4" stroke-linecap="round" opacity=".78" />
+        <path d="M50 94c10 12 20 20 36 28" fill="none" stroke="var(--blossom-branch, #8f483b)" stroke-width="3" stroke-linecap="round" opacity=".55" />
+        <g fill="var(--blossom-petal, #ffc2d6)">
+          <use href="#blossom-flower" transform="translate(58 86)" />
+          <use href="#blossom-flower" transform="translate(108 56) scale(.8)" />
+          <use href="#blossom-flower" transform="translate(84 122) scale(.66)" />
+          <use href="#blossom-flower" transform="translate(28 130) scale(.54)" opacity=".86" />
+        </g>
+      </g>
+    </defs>
+  </svg>
+
+  <div class="hud" aria-label="Điều khiển nhanh">
+    <button class="hud__btn" type="button" data-action="replay" title="Đóng và mở lại phong bao">↺ Xem lại</button>
+    <button class="hud__btn" type="button" data-action="finale" title="Bắn đại tiệc pháo hoa">🎆 Đại pháo</button>
+    <button class="hud__btn" type="button" data-action="zen" aria-pressed="false" title="Ẩn thiệp để ngắm trọn bầu trời">🌌 Ngắm trời</button>
+    <button class="hud__btn" type="button" id="btn-music-mode" data-action="music-mode" hidden title="Đổi giai điệu nhạc nền">♪ Ngũ cung</button>
+  </div>
+
+  <main id="app">
+    <section class="scene scene--intro" id="scene-intro" aria-label="Mở thiệp">
+      <div class="intro__inner">
+        <p class="intro__kicker">🌸 Thiệp xuân 2027 🌸</p>
+
+        <div class="envelope-wrap" id="envelope-wrap">
+          <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-label="Mở thiệp chúc mừng năm mới">
+            <div class="envelope__glow"></div>
+            <div class="envelope__back"></div>
+            <div class="envelope__letter">
+              <span class="envelope__to">Gửi <b data-bind="to">bạn</b> nè 💌</span>
+              <span class="envelope__mark" aria-hidden="true">Xuân 2027</span>
+              <span class="envelope__year">Chúc bạn vạn sự an vui</span>
+            </div>
+            <div class="envelope__front"></div>
+            <div class="envelope__flap"></div>
+            <div class="envelope__seal"><span data-bind="seal-char" aria-hidden="true">福</span></div>
+          </div>
+          <div class="intro-mascot" id="intro-mascot" aria-hidden="true"></div>
+        </div>
+
+        <p class="intro__hint"><span class="pulse-dot" aria-hidden="true"></span>Chạm phong bao cute để mở thiệp nha ✨</p>
+      </div>
+    </section>
+
+    <section class="scene scene--card" id="scene-card" hidden>
+      <div class="year-ghost" aria-hidden="true">2027</div>
+
+      <div class="card-stage">
+        <button class="chibi-buddy" id="card-mascot" type="button" title="Chạm nhẹ để trò chuyện cùng bé Chibi!" aria-label="Chạm vào linh vật Chibi"></button>
+        <div class="chibi-bubble" id="chibi-bubble" aria-live="polite"></div>
+
+        <article class="card" id="card" tabindex="-1">
+          <div class="card__sheen" aria-hidden="true"></div>
+          <svg class="card__deco card__deco--tl" viewBox="0 0 160 160" aria-hidden="true"><use href="#blossom-sprig" /></svg>
+          <svg class="card__deco card__deco--tr" viewBox="0 0 160 160" aria-hidden="true"><use href="#blossom-sprig" /></svg>
+          <svg class="card__deco card__deco--bl" viewBox="0 0 160 160" aria-hidden="true"><use href="#blossom-sprig" /></svg>
+          <svg class="card__deco card__deco--br" viewBox="0 0 160 160" aria-hidden="true"><use href="#blossom-sprig" /></svg>
+
+          <div class="card__inner">
+            <p class="card__to">Gửi <span data-bind="to">bạn</span> ♡</p>
+
+            <h1 class="card__title">
+              <span>Chúc Mừng</span>
+              <span class="card__title-2">Năm Mới</span>
+            </h1>
+
+            <div class="card__rule" aria-hidden="true">
+              <span></span><i>✿</i><span></span>
+            </div>
+
+            <p class="card__year" data-bind="label">Xuân Đinh Mùi · 2027</p>
+            <p class="card__msg" data-bind="message"></p>
+
+            <div class="card__sign-row">
+              <p class="card__sign">— <span data-bind="from">một người bạn</span></p>
+              <button class="card__seal" id="card-seal" type="button" title="Ấn triện chúc lành">
+                <span data-bind="seal-char">福</span>
+              </button>
+            </div>
+
+            <button class="card__gift" id="card-gift-btn" type="button" hidden>
+              <span>🎁 Mở quà bí mật từ <b data-bind="from">người bạn</b></span>
+            </button>
+
+            <div class="countdown" id="countdown">
+              <p class="countdown__label" data-role="label">Còn lại đến giao thừa</p>
+              <div class="countdown__grid">
+                <div class="countdown__unit"><b data-unit="days">--</b><i>ngày</i></div>
+                <div class="countdown__unit"><b data-unit="hours">--</b><i>giờ</i></div>
+                <div class="countdown__unit"><b data-unit="minutes">--</b><i>phút</i></div>
+                <div class="countdown__unit"><b data-unit="seconds">--</b><i>giây</i></div>
+              </div>
+            </div>
+
+            <div class="card__quick">
+              <button class="card__quick-btn" type="button" data-action="celebrate">💖 Thả tim & pháo</button>
+              <button class="card__quick-btn" type="button" data-action="reply">💌 Viết thiệp đáp lễ</button>
+            </div>
+          </div>
+        </article>
+      </div>
+
+      <p class="touch-hint">Chạm bé Chibi trò chuyện · Kéo bầu trời vẽ pháo bông ✨</p>
+    </section>
+
+    <button class="zen-restore" id="btn-zen-restore" type="button" data-action="zen" hidden>Hiện lại tấm thiệp</button>
+  </main>
+
+  <nav class="toolbar" aria-label="Tuỳ chọn thiệp">
+    <button class="tool" type="button" data-action="sound" aria-pressed="false" title="Bật hoặc tắt âm thanh">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" class="icon-off" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L13 4.6v14.8L7.2 14.5H4z" /><path d="M17.5 9.5l4 5M21.5 9.5l-4 5" /></svg>
+        <svg viewBox="0 0 24 24" class="icon-on" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.2L13 4.6v14.8L7.2 14.5H4z" /><path d="M16.8 9.2a4 4 0 0 1 0 5.6M19.4 6.6a7.6 7.6 0 0 1 0 10.8" /></svg>
+      </span>
+      <span class="tool__label">Âm thanh</span>
+    </button>
+
+    <button class="tool" type="button" data-action="lucky" title="Mở lì xì và gieo quẻ đầu năm">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="14.5" rx="4" /><path d="M12 8.6l2 3.4-2 3.4-2-3.4 2-3.4z" /></svg>
+      </span>
+      <span class="tool__label">Lì xì & Quẻ</span>
+    </button>
+
+    <button class="tool" type="button" data-action="lantern" title="Thả đèn trời ước nguyện">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5h8l2 5.5c0 4-2.5 7-6 7s-6-3-6-7L8 5z" /><path d="M9.5 17.5h5M12 17.5V21" /></svg>
+      </span>
+      <span class="tool__label">Đèn trời</span>
+    </button>
+
+    <button class="tool" type="button" data-action="compose" title="Thiết kế thiệp & chọn linh vật chibi">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 20H21" /><path d="M16.8 3.7a2.2 2.2 0 0 1 3.1 3.1L7 19.6l-4.2 1.1 1.1-4.2L16.8 3.7z" /></svg>
+      </span>
+      <span class="tool__label">Viết thiệp</span>
+    </button>
+
+    <button class="tool" type="button" data-action="share" title="Chia sẻ liên kết và mã QR">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5.2" r="2.6" /><circle cx="6" cy="12" r="2.6" /><circle cx="18" cy="18.8" r="2.6" /><path d="M8.3 10.8l7.4-4.3M8.3 13.2l7.4 4.3" /></svg>
+      </span>
+      <span class="tool__label">Chia sẻ</span>
+    </button>
+
+    <button class="tool" type="button" data-action="save" title="Xuất ảnh thiệp PNG">
+      <span class="tool__icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5v10.5" /><path d="M8 10.5l4 4 4-4" /><path d="M4.5 16.5v2.2a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-2.2" /></svg>
+      </span>
+      <span class="tool__label">Tải ảnh</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Dialog Lì xì & Gieo Quẻ -->
+  <dialog class="sheet" id="dialog-lucky" aria-labelledby="lucky-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="lucky-title">Lộc Xuân Cute 2027</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="tabs" role="tablist">
+        <button class="tab-btn" type="button" role="tab" id="tab-lucky" aria-selected="true" aria-controls="panel-lucky">🧧 Lì xì ngày mới</button>
+        <button class="tab-btn" type="button" role="tab" id="tab-fortune" aria-selected="false" aria-controls="panel-fortune">🎋 Gieo quẻ 2027</button>
+      </div>
+
+      <section id="panel-lucky" role="tabpanel" aria-labelledby="tab-lucky">
+        <p class="sheet__sub">Chọn một bao đỏ xinh xắn để nhận lộc đầu xuân và số may mắn nè. Mỗi ngày mở một bao nhé!</p>
+        <div class="lucky-grid" id="lucky-grid">
+          <button class="lucky" type="button" data-index="0" aria-label="Mở bao lì xì thứ nhất"><span class="lucky__seal" aria-hidden="true">福</span></button>
+          <button class="lucky" type="button" data-index="1" aria-label="Mở bao lì xì thứ hai"><span class="lucky__seal" aria-hidden="true">祿</span></button>
+          <button class="lucky" type="button" data-index="2" aria-label="Mở bao lì xì thứ ba"><span class="lucky__seal" aria-hidden="true">壽</span></button>
+        </div>
+        <div class="lucky-result" id="lucky-result" hidden>
+          <span class="lucky-result__badge" id="lucky-reward">Lộc Đầu Xuân</span>
+          <p class="lucky-result__wish" id="lucky-wish"></p>
+          <p class="lucky-result__num">Số may mắn <b id="lucky-number"></b></p>
+          <div class="lucky-result__actions">
+            <button class="btn btn--ghost btn--sm" type="button" id="lucky-apply">Dùng lời chúc này lên thiệp</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="panel-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden>
+        <div class="fortune-stage">
+          <button class="fortune-tube" id="fortune-tube" type="button" title="Nhấn để lắc ống xăm">
+            <div class="fortune-tube__sticks" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="fortune-tube__body">籤</div>
+          </button>
+
+          <button class="btn btn--primary btn--sm" type="button" id="fortune-draw">Lắc ống xin xăm</button>
+
+          <div class="fortune-card" id="fortune-card" hidden>
+            <span class="fortune-card__rank" id="fortune-rank"></span>
+            <h3 class="fortune-card__title" id="fortune-title"></h3>
+            <p class="fortune-card__poem" id="fortune-poem"></p>
+            <p class="fortune-card__meaning" id="fortune-meaning"></p>
+            <div class="fortune-scores" id="fortune-scores"></div>
+            <div class="fortune-meta" id="fortune-meta"></div>
+            <p class="fortune-card__advice" id="fortune-advice"></p>
+            <div class="sheet__actions">
+              <button class="btn btn--primary btn--sm" type="button" id="fortune-redraw" hidden>Rút quẻ khác</button>
+              <button class="btn btn--ghost btn--sm" type="button" id="fortune-copy">Sao chép quẻ</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </dialog>
+
+  <!-- Dialog Đèn Trời Ước Nguyện -->
+  <dialog class="sheet" id="dialog-lantern" aria-labelledby="lantern-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="lantern-title">Đèn trời mặt cười</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+      <p class="sheet__sub">Viết một điều ước 2027 và thả chiếc đèn mặt cười bay lên trời đêm. Chạm vào đèn đang bay để xem điều ước nha!</p>
+
+      <form id="lantern-form" novalidate>
+        <div class="field">
+          <label for="field-wish">Điều ước 2027</label>
+          <input id="field-wish" maxlength="60" autocomplete="off" placeholder="Ví dụ: Năm mới vừa giàu vừa cute..." />
+          <div class="chips" id="lantern-presets"></div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Màu ánh đèn</span>
+          <div class="lantern-colors" id="lantern-colors">
+            <button class="lantern-color is-active" type="button" data-lantern-color="gold"><i style="background:#ffe082"></i>Vàng ấm</button>
+            <button class="lantern-color" type="button" data-lantern-color="crimson"><i style="background:#ff5c72"></i>Đỏ dâu</button>
+            <button class="lantern-color" type="button" data-lantern-color="pink"><i style="background:#ffb3c6"></i>Hồng đào</button>
+            <button class="lantern-color" type="button" data-lantern-color="jade"><i style="background:#5de0c0"></i>Matcha</button>
+          </div>
+        </div>
+
+        <div class="sheet__actions">
+          <button class="btn btn--primary" type="submit">🏮 Thả đèn lên trời</button>
+        </div>
+      </form>
+
+      <div class="field" style="margin-top: 18px; margin-bottom: 0;">
+        <div class="field__head">
+          <span class="field__label">Đèn đang bay trên trời</span>
+          <button class="btn btn--ghost btn--sm" type="button" id="wish-clear">Dọn bớt</button>
+        </div>
+        <div class="wish-list" id="wish-list"></div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Thiết kế & Viết thiệp -->
+  <dialog class="sheet" id="dialog-compose" aria-labelledby="compose-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="compose-title">Thiết kế thiệp Chibi</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+      <form id="compose-form" novalidate>
+        <div class="field__row">
+          <div class="field">
+            <label for="field-to">Gửi tới</label>
+            <input id="field-to" name="to" maxlength="40" autocomplete="off" placeholder="Tên người nhận" />
+          </div>
+          <div class="field">
+            <label for="field-from">Từ</label>
+            <input id="field-from" name="from" maxlength="40" autocomplete="off" placeholder="Tên của bạn" />
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Bạn đồng hành Chibi</span>
+          <div class="mascot-row" id="mascot-options"></div>
+        </div>
+
+        <div class="field">
+          <div class="field__head">
+            <label for="field-msg">Lời chúc</label>
+            <button class="btn btn--ghost btn--sm" type="button" id="wish-random">🎲 Gợi ý câu khác</button>
+          </div>
+          <div class="chips" id="wish-categories"></div>
+          <textarea id="field-msg" name="message" rows="3" maxlength="240" placeholder="Viết lời chúc thật ngọt ngào..."></textarea>
+          <span class="field__count"><b id="msg-count">0</b>/240</span>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Bảng màu thiệp</span>
+          <div class="swatch-row" id="theme-swatches"></div>
+        </div>
+
+        <div class="field">
+          <span class="field__label">Ấn triện chúc lành</span>
+          <div class="seal-row" id="seal-options"></div>
+        </div>
+
+        <div class="field">
+          <div class="field__head">
+            <label for="field-gift">Quà bí mật đính kèm (tuỳ chọn)</label>
+            <span class="field__count"><b id="gift-count">0</b>/120</span>
+          </div>
+          <input id="field-gift" name="gift" maxlength="120" autocomplete="off" placeholder="VD: 1 chầu trà sữa khai xuân, lời hẹn..." />
+          <div class="chips" id="gift-presets"></div>
+        </div>
+
+        <div class="sheet__actions">
+          <button class="btn btn--primary" type="submit">Áp dụng & Tạo link</button>
+          <button class="btn btn--ghost" type="button" data-close>Để sau</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Dialog Chia sẻ & Mã QR -->
+  <dialog class="sheet" id="dialog-share" aria-labelledby="share-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="share-title">Gửi tặng tấm thiệp</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+      <p class="sheet__sub">Quét mã QR trực tiếp hoặc gửi liên kết có kèm bé Chibi xinh xắn tới bạn bè nhé.</p>
+
+      <div class="qr-box">
+        <div id="share-qr"></div>
+        <p class="qr-box__note">Mở camera điện thoại để quét và xem pháo hoa ngay ✨</p>
+      </div>
+
+      <div class="sheet__actions">
+        <button class="btn btn--primary" type="button" id="share-native">Chia sẻ / Sao chép link</button>
+        <button class="btn btn--ghost" type="button" id="share-text">Chép lời chúc</button>
+        <button class="btn btn--ghost" type="button" id="share-qr-download">Tải mã QR</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Tải ảnh PNG -->
+  <dialog class="sheet" id="dialog-export" aria-labelledby="export-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="export-title">Xuất ảnh thiệp Chibi PNG</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="export-preview" id="export-preview"></div>
+
+      <div class="field">
+        <span class="field__label">Kích thước ảnh</span>
+        <div class="chips" id="export-formats">
+          <button class="chip-btn is-active" type="button" data-export-format="portrait">4:5 · Gửi Zalo / Messenger (1080×1350)</button>
+          <button class="chip-btn" type="button" data-export-format="story">9:16 · Story / Hình nền (1080×1920)</button>
+        </div>
+      </div>
+
+      <label class="toggle-line">
+        <span>Gắn mã QR ở góc ảnh để người nhận quét mở pháo hoa</span>
+        <input type="checkbox" id="export-qr-toggle" checked />
+      </label>
+
+      <div class="sheet__actions">
+        <button class="btn btn--primary" type="button" id="export-download">Tải ảnh PNG</button>
+        <button class="btn btn--ghost" type="button" data-close>Đóng</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Dialog Mở quà bí mật -->
+  <dialog class="sheet" id="dialog-gift" aria-labelledby="gift-title">
+    <div class="sheet__panel">
+      <header class="sheet__head">
+        <h2 id="gift-title">Quà bí mật đầu xuân</h2>
+        <button class="sheet__close" type="button" data-close aria-label="Đóng">✕</button>
+      </header>
+
+      <div class="gift-box">
+        <p class="gift-box__from">Dành tặng riêng cho <span data-bind="to">bạn</span> 💖</p>
+        <p class="gift-box__content" id="gift-content"></p>
+      </div>
+
+      <div class="sheet__actions">
+        <button class="btn btn--primary" type="button" id="gift-celebrate">🎆 Bắn pháo chúc mừng</button>
+        <button class="btn btn--ghost" type="button" id="gift-reply">💌 Viết thiệp đáp lễ</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
